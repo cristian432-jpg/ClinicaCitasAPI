@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Clinica Citas API - Pruebas",
+    "_postman_id": "d8f1a3b2-1111-4444-8888-123456789abc",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar citas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas"
+      }
+    },
+    {
+      "name": "Registrar cita",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pacienteId\": 1,\n  \"pacienteNombre\": \"Ana Torres\",\n  \"medicoId\": 1,\n  \"medicoNombre\": \"Dr. Luis Ramos\",\n  \"fechaHora\": \"2026-12-01T10:30:00\",\n  \"motivo\": \"Consulta general\"\n}"
+        },
+        "url": "{{baseUrl}}/api/citas"
+      }
+    },
+    {
+      "name": "Consultar cita por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas/1"
+      }
+    },
+    {
+      "name": "Actualizar cita",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pacienteId\": 1,\n  \"pacienteNombre\": \"Ana Torres\",\n  \"medicoId\": 1,\n  \"medicoNombre\": \"Dra. Carla Ruiz\",\n  \"fechaHora\": \"2026-12-02T11:00:00\",\n  \"motivo\": \"Control médico\"\n}"
+        },
+        "url": "{{baseUrl}}/api/citas/1"
+      }
+    },
+    {
+      "name": "Eliminar cita",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/citas/1"
+      }
+    }
+  ]
+}
